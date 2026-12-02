@@ -1,6 +1,6 @@
 # Ciftron — Portfolio Website
 
-Static portfolio site for Ciftron's design & development partnerships. Plain HTML, CSS and JavaScript — no build step.
+Static portfolio site for Ciftron: design & development work plus growth marketing results. Plain HTML, CSS and JavaScript — no build step.
 
 ## Run locally
 

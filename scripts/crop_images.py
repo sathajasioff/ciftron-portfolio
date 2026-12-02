@@ -1,9 +1,10 @@
-"""Crop website images out of the Canva PNG export.
+"""Crop website images (logos, landing pages, creatives) out of the Canva PNG export.
 
 Usage:  python3 scripts/crop_images.py <folder-with-0001.png...0028.png> images/
 
 Page numbers and boxes come from the "Ciftron — Design & Development
-Partnership Portfolio" Canva design (28 pages). Boxes are in Canva page
+Partnership Portfolio" Canva design (28 pages).
+PlexAi screenshots, the PlexAi landing page and Ciftron logos were added separately. Boxes are in Canva page
 coordinates (x, y, w, h); they are scaled to the exported PNG size.
 """
 import sys
@@ -13,12 +14,7 @@ from PIL import Image
 # (output name, page number, page width, (x, y, w, h))
 CROPS = [
     # Hero / PlexAi
-    ("plexai-hero", 1, 1280, (740, 140, 540, 567)),
-    ("plexai-overview", 5, 1280, (476, 210, 738, 389)),
-    ("plexai-search-bar", 6, 1280, (65, 194, 1150, 162)),
     ("plexai-search-results", 6, 1280, (65, 372, 668, 291)),
-    ("plexai-metrics", 7, 1280, (65, 202, 1150, 96)),
-    ("plexai-cashflow", 7, 1280, (851, 355, 220, 289)),
     ("plexai-ai-verdict", 8, 1280, (65, 200, 768, 354)),
     # Serujan.com
     ("serujan-site", 10, 1280, (575, 201, 640, 440)),
