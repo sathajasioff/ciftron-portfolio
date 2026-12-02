@@ -547,7 +547,7 @@ html.lenis, html.lenis body { height: auto; }
 .booking__head b { font-family: ui-monospace, Menlo, monospace; font-size: .74rem; letter-spacing: .08em; color: #13a36b; }
 .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; box-shadow: 0 0 0 3px rgba(34,197,94,.2); animation: pulse 2s infinite; vertical-align: middle; }
 .booking__frame { position: relative; height: 600px; background: #f8fafb; }
-.booking__frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; }
+.booking__frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; background: #fff; }
 .booking__loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .9rem; }
 .booking__foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 24px; border-top: 1px solid var(--line); background: #fafbfc; font-size: .8rem; color: var(--muted); }
 .booking__foot a { color: var(--teal); font-weight: 600; text-decoration: none; }
