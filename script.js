@@ -1,6 +1,8 @@
 // Creative galleries
 const pad = (n) => String(n).padStart(2, "0");
 const sets = {
+  elev8: Array.from({ length: 10 }, (_, i) => [`/images/elev8-${pad(i + 1)}.webp`, `ELEV8 2025 campaign creative ${i + 1}`]),
+  lending: Array.from({ length: 5 }, (_, i) => [`/images/pl-${pad(i + 1)}.webp`, `Private lending AI ad creative ${i + 1}`]),
   ads: Array.from({ length: 16 }, (_, i) => [`/images/ad-${pad(i + 1)}.webp`, `Ad creative ${i + 1}`]),
   ai: Array.from({ length: 18 }, (_, i) => [`/images/ai-${pad(i + 1)}.webp`, `AI creative ${i + 1}`]),
 };
@@ -8,6 +10,17 @@ for (const [key, items] of Object.entries(sets)) {
   const panel = document.querySelector(`[data-panel="${key}"]`);
   if (panel) panel.innerHTML = items.map(([src, alt]) => `<img src="${src}" alt="${alt}" loading="lazy" data-zoom>`).join("");
 }
+
+// AI videos: Drive thumbnail as poster, load the player on click
+document.querySelectorAll(".vid").forEach((v) => {
+  const id = v.dataset.video;
+  v.style.backgroundImage = `url(https://drive.google.com/thumbnail?id=${id}&sz=w600)`;
+  v.addEventListener("click", () => {
+    if (v.classList.contains("is-playing")) return;
+    v.classList.add("is-playing");
+    v.insertAdjacentHTML("beforeend", `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${v.textContent.trim()}"></iframe>`);
+  });
+});
 
 // Creative tabs
 document.querySelectorAll(".tab").forEach((tab) => {
@@ -52,7 +65,7 @@ toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", link
 links.addEventListener("click", (e) => e.target.tagName === "A" && links.classList.remove("is-open"));
 
 // Reveal on scroll
-const els = document.querySelectorAll(".head, .pillar, .bento__item, .site-showcase, .case-card, .result, .q, .board, .model, .steps li, .browser--wide");
+const els = document.querySelectorAll(".head, .pillar, .bento__item, .site-showcase, .case-card, .result, .q, .board, .lending, .vid, .model, .steps li, .browser--wide");
 if ("IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
