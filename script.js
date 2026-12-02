@@ -140,7 +140,7 @@ const countUp = (el) => {
 };
 
 // One observer for every reveal type
-const revealSel = ".head, .site-showcase, .case-card, .lending, .browser--wide, .clip, [data-stagger], .contact h2, .tools, .process__head";
+const revealSel = ".head, .site-showcase, .case-card, .lending, .browser--wide, .clip, [data-stagger], .contact h2, .tools, .process__head, .booking, .contact__list";
 const revealEls = document.querySelectorAll(revealSel);
 if ("IntersectionObserver" in window && !reduce) {
   revealEls.forEach((el) => { if (!el.matches("[data-stagger], .clip, .contact h2")) el.classList.add("reveal"); });
