@@ -1,15 +1,38 @@
-// Creative galleries
+// Creative gallery with filters
 const pad = (n) => String(n).padStart(2, "0");
-const sets = {
-  elev8: Array.from({ length: 10 }, (_, i) => [`/images/elev8-${pad(i + 1)}.webp`, `ELEV8 2025 campaign creative ${i + 1}`]),
-  lending: Array.from({ length: 5 }, (_, i) => [`/images/pl-${pad(i + 1)}.webp`, `Private lending AI ad creative ${i + 1}`]),
-  ads: Array.from({ length: 16 }, (_, i) => [`/images/ad-${pad(i + 1)}.webp`, `Ad creative ${i + 1}`]),
-  ai: Array.from({ length: 18 }, (_, i) => [`/images/ai-${pad(i + 1)}.webp`, `AI creative ${i + 1}`]),
-};
-for (const [key, items] of Object.entries(sets)) {
-  const panel = document.querySelector(`[data-panel="${key}"]`);
-  if (panel) panel.innerHTML = items.map(([src, alt]) => `<img src="${src}" alt="${alt}" loading="lazy" data-zoom>`).join("");
+const range = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1));
+const CATS = [
+  ["best", "Best of"],
+  ["elev8", "ELEV8"],
+  ["lending", "Private lending"],
+  ["realestate", "Real estate & finance"],
+  ["ai", "AI creative"],
+];
+const creative = [
+  ...range(9, (n) => ({ src: `elev8-26-${pad(n)}`, cat: "elev8", alt: `ELEV8 2026 webinar ad ${n}` })),
+  ...range(10, (n) => ({ src: `elev8-${pad(n)}`, cat: "elev8", alt: `ELEV8 2025 event ad ${n}` })),
+  ...range(9, (n) => ({ src: `pl-${pad(n)}`, cat: "lending", alt: `Private lending ad, Québec homeowners ${n}` })),
+  ...range(16, (n) => ({ src: `ad-${pad(n)}`, cat: "realestate", alt: `Real estate and finance ad ${n}` })),
+  ...range(18, (n) => ({ src: `ai-${pad(n)}`, cat: "ai", alt: `AI creative ${n}` })),
+];
+// Hand-picked strongest pieces across campaigns, interleaved
+const BEST = ["elev8-26-01", "pl-04", "elev8-26-02", "pl-01", "elev8-03", "elev8-26-06", "pl-07", "ad-01",
+  "elev8-26-03", "pl-03", "elev8-26-07", "ai-01", "pl-02", "elev8-26-09", "ad-02", "elev8-08",
+  "pl-09", "elev8-26-05", "ai-05", "elev8-10", "pl-05", "elev8-26-08"];
+const grid = document.getElementById("creative-grid");
+const bar = document.querySelector(".creative-filters");
+const bySrc = Object.fromEntries(creative.map((c) => [c.src, c]));
+function showCreative(cat) {
+  const items = cat === "best" ? BEST.map((s) => bySrc[s]).filter(Boolean) : creative.filter((c) => c.cat === cat);
+  grid.innerHTML = items.map((c) => `<img src="/images/${c.src}.webp" alt="${c.alt}" loading="lazy" data-zoom>`).join("");
+  bar.querySelectorAll("button").forEach((b) => b.classList.toggle("is-active", b.dataset.cat === cat));
 }
+bar.innerHTML = CATS.map(([k, label]) => {
+  const n = k === "best" ? BEST.length : creative.filter((c) => c.cat === k).length;
+  return `<button class="tab" data-cat="${k}">${label} <span class="count">${n}</span></button>`;
+}).join("");
+bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showCreative(b.dataset.cat); });
+showCreative("best");
 
 // AI videos: Drive thumbnail as poster, load the player on click
 document.querySelectorAll(".vid").forEach((v) => {
@@ -19,14 +42,6 @@ document.querySelectorAll(".vid").forEach((v) => {
     if (v.classList.contains("is-playing")) return;
     v.classList.add("is-playing");
     v.insertAdjacentHTML("beforeend", `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${v.textContent.trim()}"></iframe>`);
-  });
-});
-
-// Creative tabs
-document.querySelectorAll(".tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("is-active", t === tab));
-    document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
   });
 });
 
